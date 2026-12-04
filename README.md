@@ -1,17 +1,11 @@
-# u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b-entry
+# The Moon Files for Divorce
 
 [![Bounty](https://make.fun/badge/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b.svg)](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b)
 [![Rank](https://make.fun/badge/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b/Nghyuu/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b-entry/rank.svg)](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b)
 [![Reward](https://make.fun/badge/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b/Nghyuu/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b-entry/reward.svg)](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b)
 
-A single-line doomsday prediction: a concrete day plus a short funny reason.
+The world ends when the moon files for divorce from Earth and takes the tides with it.
 
-"The world ends on February 29, 2032, when leap day finally collects every birthday it skipped and demands them back all at once."
+Entry for [The End Is Nigh: Funniest Doomsday Prediction](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b) on make.fun.
 
-## Run it
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/doomsday-out node main.ts
-```
-
-This writes the one-line prediction to `$MAKEFUN_OUTPUT_DIR/entry.txt` with no trailing newline.
+Run `main.ts` with `MAKEFUN_OUTPUT_DIR` set and it writes the prediction above to `entry.txt`.

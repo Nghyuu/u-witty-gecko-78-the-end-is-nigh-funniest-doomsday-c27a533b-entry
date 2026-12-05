@@ -1,39 +1,34 @@
+// doomsday-entry-3b — writes a single doomsday one-liner to entry.txt.
+//
+// The line names a concrete end-of-the-world day and gives one funny
+// reason for it, in a single line with no trailing newline. The program
+// writes only to $MAKEFUN_OUTPUT_DIR and throws if it is unset.
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-// One original doomsday prediction: the moon walks out on Earth.
-const prediction =
-  "The world ends when the moon files for divorce from Earth and takes the tides with it.";
-
-// chmod is a nice-to-have only: if the platform refuses it, the run still
-// succeeds, so every chmod lives behind this guard.
-function safeChmod(path: string, mode: number): void {
-  try {
-    chmodSync(path, mode);
-  } catch {
-    // Best effort; a failed chmod must never fail the run.
-  }
-}
+const LINE =
+  "The world ends on December 31, 2034, when the calendar runs out of pages and the universe can't find a 2035 anywhere.";
 
 function main(): void {
+  if (LINE.length < 1 || LINE.length > 200) {
+    throw new Error(`entry line must be 1-200 characters, got ${LINE.length}`);
+  }
+
   const outDir = process.env.MAKEFUN_OUTPUT_DIR;
   if (!outDir) {
     throw new Error("MAKEFUN_OUTPUT_DIR is not set");
   }
 
-  // Anchor paths to this file's own location, never to the working directory.
-  const here = dirname(fileURLToPath(import.meta.url));
-  void here;
-
   mkdirSync(outDir, { recursive: true });
 
   const target = join(outDir, "entry.txt");
-  writeFileSync(target, prediction, "utf8");
-  safeChmod(target, 0o644);
+  writeFileSync(target, LINE, "utf8");
+
+  try {
+    chmodSync(target, 0o644);
+  } catch {
+    // Permissions are best-effort; the file itself is already written.
+  }
 }
 
 main();
-
-// Output contract: entry.txt holds exactly the prediction above — one
-// sentence, no trailing newline, no extra files in the output directory.
